@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char ** getData(int argc, char *argv[], int *lineCount){
+char ** getData(int argc, char *argv[], int *lineCount, int assumeVersion1){
 
     int dataVersion = -1;
     char dataSourceFileName[11];
@@ -10,7 +10,9 @@ char ** getData(int argc, char *argv[], int *lineCount){
     char** arrayPointer;
     char* stringPointer;
 
-    if (argc == 1)
+
+    if (assumeVersion1 == 1) dataVersion = 1;
+    else if (argc == 1)
     {
         fputs("No data version specified. Please enter data version (1-99):", stdout);
         if (scanf("%d", &dataVersion) != 1){
