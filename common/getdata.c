@@ -24,7 +24,7 @@ char ** getData(int argc, char *argv[], int *lineCount){
     }
     else if (argc == 2)
     {
-        dataVersion = (int)argv[1];
+        dataVersion = atoi(argv[1]);
         printf("Using data version: %d", dataVersion);
     }
     else
@@ -32,7 +32,7 @@ char ** getData(int argc, char *argv[], int *lineCount){
         fprintf(stderr, "Invalid arguments");
         return arrayPointer;
     }
-
+    
     sprintf(tempDataNumberString, "%02d", dataVersion);
     sprintf(dataSourceFileName, "data%s.dat", tempDataNumberString);
 
