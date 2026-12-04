@@ -111,6 +111,8 @@ char ** getData(int argc, char *argv[], int *lineCount){
 
     }
 
+    fclose(fp);
+
     *lineCount = stringcount;
 
     return arrayPointer;
