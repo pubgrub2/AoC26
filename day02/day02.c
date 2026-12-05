@@ -42,7 +42,7 @@ char convertChar(char x)
 
 void evalRoute(char* route, int* counter)
 {
-    int strlenCache = strlen(route);
+    size_t strlenCache = strlen(route);
     for (int i = 0; i < strlenCache - 1; i++)
     {
         int currentPos = route[i];
@@ -71,7 +71,7 @@ int main(int argc, char *argv[])
     int lineCount;
     char ** dataInitial;
     char * data;
-    int dataLength;
+    size_t dataLength;
     char * numbers1;
     char * numbers2;
     char startAt = 'r';
