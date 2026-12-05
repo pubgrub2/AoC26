@@ -42,7 +42,8 @@ char convertChar(char x)
 
 void evalRoute(char* route, int* counter)
 {
-    for (int i = 0; i < strlen(route) - 1; i++)
+    int strlenCache = strlen(route);
+    for (int i = 0; i < strlenCache - 1; i++)
     {
         int currentPos = route[i];
         int targetPos = route[i + 1];
