@@ -3,22 +3,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-struct foundSquare
-{
-    size_t originX;
-    size_t originY;
-    size_t squareSize;
-};
-
 int main(int argc, char *argv[])
 {
     size_t *lineCount;
     char **data;
     size_t gridWidth;
     size_t gridHeight;
-    struct foundSquare *foundSquares;
     size_t foundSquaresCount = 0;
-    size_t foundSquaresSize = 0;
 
     lineCount = malloc(sizeof(size_t));
 
@@ -70,46 +61,7 @@ int main(int argc, char *argv[])
 
                 if (searchRow[x] == '#' && searchRow[searchX] == '#')
                 {
-                    struct foundSquare square;
-                    square.originX = x;
-                    square.originY = y;
-                    square.squareSize = xOffset + 1;
-
-
                     // SAVE SQUARE LOGIC
-
-                    // Memory allocation begin
-                    if (foundSquaresSize == 0)
-                    {
-                        size_t newSize = 1;
-                        if ((foundSquares = calloc(newSize, sizeof(square))) != NULL)
-                            foundSquaresSize = newSize;
-                        else
-                        {
-                            fprintf(stderr, "Unable to allocate memory");
-                            return 1;
-                        }
-
-                    }
-                        
-
-                    if (foundSquaresCount >= foundSquaresSize)
-                    {
-                        size_t newSize = foundSquaresSize * 2;
-
-                        if ((foundSquares = realloc(foundSquares, newSize * sizeof(square))) != NULL)
-                            foundSquaresSize = newSize;
-                        else
-                        {
-                            fprintf(stderr, "Unable to allocate memory");
-                            return 1;
-                        }
-
-                    }
-
-                    // Memory allocation end
-
-                    foundSquares[foundSquaresCount] = square;
 
                     foundSquaresCount++;
                 }
@@ -117,5 +69,10 @@ int main(int argc, char *argv[])
         }
     }
 
-    printf("Squares counted: %d", foundSquaresCount);
+    printf("Squares counted part 1: %d", foundSquaresCount);
+
+    foundSquaresCount = 0;
+
+
+
 }
