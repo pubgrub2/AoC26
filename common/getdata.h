@@ -2,6 +2,6 @@
 
 #define getdata
 
-char** getData(int argc, char *argv[], int *lineCount, int assumeVersion);
+char** getData(int argc, char *argv[], size_t *lineCount, int assumeVersion);
 
 #endif
