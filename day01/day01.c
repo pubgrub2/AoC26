@@ -15,7 +15,7 @@ int comp(const void *a, const void *b) {
 
 int main(int argc, char *argv[])
 {
-    int lineCount;
+    size_t lineCount;
     char **data = getData(argc, argv, &lineCount, 1);
     int resultBig;
     int resultSmall;

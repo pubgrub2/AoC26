@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char ** getData(int argc, char *argv[], int *lineCount, int assumeVersion){
+char ** getData(int argc, char *argv[], size_t *lineCount, int assumeVersion){
 
     int dataVersion = -1;
     char dataSourceFileName[11];
@@ -65,7 +65,7 @@ char ** getData(int argc, char *argv[], int *lineCount, int assumeVersion){
 
     // }
 
-    int stringcount = 0;
+    size_t stringcount = 0;
     int charcount = 0;
     
     // initial buffer and buffer size initialization

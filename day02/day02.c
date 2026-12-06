@@ -68,7 +68,7 @@ void evalRoute(char* route, int* counter)
 
 int main(int argc, char *argv[])
 {
-    int lineCount;
+    size_t lineCount;
     char ** dataInitial;
     char * data;
     size_t dataLength;
